@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07080d">
+<title>PREET AI — Your Personal Assistant</title>
+<style>
+:root{--bg:#07080d;--panel:#11131d;--line:#292c3a;--muted:#9ca3b8;--white:#f7f7fb;--pink:#ff648c;--purple:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#24203d 0%,#0b0c14 42%,var(--bg) 75%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}.app{max-width:760px;margin:auto;padding:22px 18px 40px}.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:2px}.logo{width:39px;height:39px;border-radius:14px;background:linear-gradient(135deg,var(--pink),var(--purple));display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:0 0 25px #ff648c55}.status{font-size:12px;color:#b8f4d2;border:1px solid #245b43;background:#10251d;padding:7px 11px;border-radius:30px}
+.hero{text-align:center;padding:55px 0 22px}.eyebrow{color:var(--pink);font-size:12px;font-weight:800;letter-spacing:3px}.hero h1{font-size:clamp(34px,8vw,56px);margin:12px 0 8px;letter-spacing:-2px}.hero p{color:var(--muted);margin:0 auto;max-width:440px;line-height:1.6}
+.orb-wrap{display:flex;justify-content:center;padding:25px 0 22px}.orb{width:178px;height:178px;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#ff9cb5 0,#ec5f9c 18%,#8a61e9 49%,#29204b 70%,#11121b 100%);box-shadow:0 0 45px #b16cff55,0 0 100px #ed619c25,inset -12px -15px 30px #09091288;transition:.3s}.orb:before,.orb:after{content:"";position:absolute;inset:-13px;border:1px solid #c88cff55;border-radius:50%;animation:pulse 3s infinite}.orb:after{inset:-25px;animation-delay:1.3s}.orb.listening{animation:breathe 1s infinite alternate}.orb span{font-size:43px;font-weight:300;text-shadow:0 3px 20px #fff8}
+@keyframes pulse{0%{transform:scale(.92);opacity:.65}100%{transform:scale(1.12);opacity:0}}@keyframes breathe{to{transform:scale(1.06);filter:brightness(1.2)}}
+.voice-label{text-align:center;color:#d5d4e2;font-size:14px;min-height:22px}.controls{display:flex;justify-content:center;gap:12px;margin:18px 0 28px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#171925;color:var(--white);padding:13px 18px;border-radius:14px;cursor:pointer;font-weight:650}.btn.primary{background:linear-gradient(120deg,#ed5e94,#8667eb);border:0;box-shadow:0 8px 24px #a45cba44}.btn:active{transform:scale(.98)}
+.card{background:linear-gradient(145deg,#151724eF,#10121bF2);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:15px;box-shadow:0 15px 45px #0003}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.card h2{font-size:16px;margin:0}.small{color:var(--muted);font-size:12px}.chat-log{height:220px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:5px 1px 12px}.bubble{max-width:88%;padding:11px 13px;border-radius:15px;font-size:14px;line-height:1.5;white-space:pre-wrap}.bot{align-self:flex-start;background:#202333;color:#f2f1fa;border-bottom-left-radius:5px}.user{align-self:flex-end;background:linear-gradient(120deg,#a64f9b,#685bd0);border-bottom-right-radius:5px}.chat-form{display:flex;gap:9px}.chat-form input{min-width:0;flex:1;background:#090b12;border:1px solid var(--line);border-radius:13px;padding:13px;color:#fff;outline:none}.chat-form input:focus{border-color:#a77bf3}.send{border:0;border-radius:13px;padding:0 17px;color:white;background:linear-gradient(120deg,#ed5e94,#8667eb);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{border:1px solid var(--line);background:#151724;border-radius:15px;padding:14px 10px;text-align:center;color:#d9d8e5;font-size:12px}.tile b{display:block;font-size:21px;margin-bottom:7px}.footer{text-align:center;color:#777d91;font-size:11px;margin-top:25px;line-height:1.6}
+@media(max-width:440px){.app{padding:17px 14px 30px}.hero{padding-top:43px}.orb{width:155px;height:155px}.grid{grid-template-columns:repeat(3,1fr)}.tile{padding:12px 5px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="brand"><div class="logo">P</div><span>PREET AI</span></div><div class="status">● READY</div></header>
+  <section class="hero"><div class="eyebrow">YOUR PERSONAL AI ASSISTANT</div><h1>Hello, I'm PREET.</h1><p>Your voice-first assistant for quick conversations, helpful answers and everyday tasks.</p></section>
+  <div class="orb-wrap"><div class="orb" id="orb"><span>✦</span></div></div>
+  <div class="voice-label" id="voiceLabel">Tap the microphone and say “Hello PREET”</div>
+  <div class="controls"><button class="btn primary" id="micBtn">🎙 Start talking</button><button class="btn" id="stopBtn">■ Stop voice</button></div>
+  <section class="card">
+    <div class="card-head"><h2>AI Conversation</h2><span class="small">Voice + text</span></div>
+    <div class="chat-log" id="chatLog"><div class="bubble bot">Hi! I'm PREET AI. You can type a message or use the microphone. I'm ready to help.</div></div>
+    <form class="chat-form" id="chatForm"><input id="message" autocomplete="off" placeholder="Message PREET AI..." aria-label="Message PREET AI"><button class="send" type="submit">Send</button></form>
+  </section>
+  <section class="card"><div class="card-head"><h2>Quick features</h2><span class="small">Made for mobile</span></div><div class="grid"><div class="tile"><b>🎙</b>Voice input</div><div class="tile"><b>🔊</b>Female voice*</div><div class="tile"><b>💬</b>AI chat UI</div></div><p class="small" style="margin:13px 2px 0">*The voice available depends on voices installed in your browser/device.</p></section>
+  <div class="footer">PREET AI · Personal assistant interface<br>For microphone access, open this website over HTTPS and allow microphone permission.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id), log=$('chatLog');
+function addBubble(text,who='bot'){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function speak(text){if(!('speechSynthesis'in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-IN';u.rate=1;const voices=speechSynthesis.getVoices();const female=voices.find(v=>/female|zira|samantha|heera|google.*english.*india/i.test(v.name));if(female)u.voice=female;speechSynthesis.speak(u)}
+function replyTo(text){const q=text.toLowerCase();let answer;
+if(/hello|hi|hey|sat sri|namaste/.test(q))answer='Hello! I am PREET AI. How can I help you today?';
+else if(/your name|who are you/.test(q))answer='I am PREET AI, your personal assistant.';
+else if(/time/.test(q))answer='Your device time is '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'.';
+else if(/date|today/.test(q))answer='Today is '+new Date().toLocaleDateString()+'.';
+else if(/thank/.test(q))answer="You're welcome! I'm here whenever you need help.";
+else if(/help/.test(q))answer='I can respond to simple greetings, tell your device time and date, and speak replies. A live AI model still needs to be connected to enable open-ended AI answers.';
+else answer="I heard you: “"+text+"”. The PREET AI interface is working. To answer any question intelligently, connect an AI service to a secure backend; never put a private API key in this public webpage.";
+addBubble(answer);speak(answer)}
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('message').value.trim();if(!v)return;addBubble(v,'user');$('message').value='';replyTo(v)});
+let recognition=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){recognition=new SR();recognition.lang='en-IN';recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>{$('orb').classList.add('listening');$('voiceLabel').textContent='Listening... speak now'};recognition.onend=()=>{$('orb').classList.remove('listening');$('voiceLabel').textContent='Tap the microphone to speak again'};recognition.onerror=e=>{$('voiceLabel').textContent='Microphone issue: '+e.error+' — check browser permission'};recognition.onresult=e=>{const t=e.results[0][0].transcript;addBubble(t,'user');replyTo(t)}}
+$('micBtn').onclick=()=>{if(!recognition){$('voiceLabel').textContent='Voice recognition is not supported in this browser. Try Chrome.';return}try{recognition.start()}catch(e){$('voiceLabel').textContent='Microphone is already active.'}};
+$('stopBtn').onclick=()=>{if(recognition)recognition.stop();if('speechSynthesis'in window)speechSynthesis.cancel();$('voiceLabel').textContent='Voice stopped'};
+</script>
+</body>
+</html>
